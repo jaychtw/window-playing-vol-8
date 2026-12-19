@@ -17,6 +17,20 @@ for(const [,src] of [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].slice(1)
  run(`
  assert(ready);assert.equal(thumbnails.length,6);assert.equal(moves.length,6);
  console.log(Object.keys(bones).length,'bones',solids.length,'parts',solids.reduce((sum,o)=>sum+o.geometry.index.count/3,0),'triangles');
+ for(const action of [mega,laser,roar]){
+  apply({...neutral,...action});scene.updateMatrixWorld(true);
+  for(const x of [-.119,.119]){
+   const start=V(x,.276,.60).applyMatrix4(bones.Head.matrixWorld),dir=V(0,0,-1).transformDirection(bones.Head.matrixWorld);
+   const pick=new T.Raycaster(start,dir).intersectObjects(solids)[0];
+   assert(pick.object.material===paints[6]);assert(Math.abs(.80-pick.distance-.448)<.005);
+  }
+  if(action===mega){
+   for(const y of [-.048,0,.048]){
+    const start=V(0,3.623+y-3.74,.646-.20).applyMatrix4(bones.Head.matrixWorld),dir=V(0,-.035,1).transformDirection(bones.Head.matrixWorld);
+    assert(!new T.Raycaster(start,dir,0,.16).intersectObjects(solids).length)
+   }
+  }
+ }
  const states={},timeline=[];
  function take(label='',dt=0){
   const frame={label,dt,base:rig.position.y,bones:{}};

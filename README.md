@@ -2,13 +2,13 @@
 
 Mechagodzilla is in the house!
 
-A single-figure inspection and posing sandbox based on seven supplied photographs of the 1993 Mechagodzilla collectible. The base machine flies without the Garuda pack.
+A single-figure inspection and posing sandbox based on the supplied photographs of the 1993 Mechagodzilla collectible and six head close-ups. The base machine flies without the Garuda pack.
 
 [Download the self-contained game](https://raw.githubusercontent.com/jaychtw/window-playing-vol-8/main/Window-Playing-VIII.html) or [inspect the Blender project](studio/Mechagodzilla.blend). Save the HTML file and open it in a modern browser with WebGL and gzip DecompressionStream support. No install or network connection is needed after download.
 
 ![Mechagodzilla in flight, Blender render](previews/flight.jpg)
 
-[Standing figure](previews/standing.jpg) · [Head detail](previews/head.jpg) · [Plasma hatch](previews/hatch.jpg)
+[Standing figure](previews/standing.jpg) · [Head detail](previews/head.jpg) · [Front](previews/front.jpg) · [Profile](previews/profile.jpg) · [Crown](previews/crown.jpg) · [Plasma hatch](previews/hatch.jpg)
 
 ## Play
 

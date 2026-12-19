@@ -30,7 +30,7 @@ function shadow(w,d,opacity,x=0,z=0){
 }
 shadow(6.5,3.5,.32,.24,-.13);shadow(4.1,1.7,.19,0,.08);
 const contacts=axes.map(()=>shadow(1.85,2.05,.69));
-const finishes=[null,[.48,.51,.535,.85,.315],[.66,.7,.74,.86,.246],[.23,.264,.302,.82,.325],[.048,.061,.083,.72,.36],[.009,.011,.016,.19,.49],[.7,.054,.001,.32,.25],[1,.38,.002,.33,.24],[.5,.53,.56,.84,.31],[.25,.018,.002,.25,.29],[.06,.094,.14,.67,.35]];
+const finishes=[null,[.48,.51,.535,.85,.315],[.66,.7,.74,.86,.246],[.23,.264,.302,.82,.325],[.048,.061,.083,.72,.36],[.009,.011,.016,.19,.49],[.56,.158,.012,.61,.23],[1,.38,.002,.33,.24],[.5,.53,.56,.84,.31],[.25,.018,.002,.25,.29],[.06,.094,.14,.67,.35]];
 const paints=finishes.map(a=>a&&new T.MeshStandardMaterial({color:new T.Color(...a.slice(0,3)),metalness:a[3],roughness:a[4],vertexColors:true}));
 const zones=['eyes','back','reactor','jets'];
 const lights={power:82,pulse:false,dim:false,eyes:true,back:false,reactor:true,jets:false};
@@ -135,7 +135,7 @@ function rayFX(parent,id,width,length,colors){
  })
 }
 function buildEffects(){
- const mouth=mount('Head',[0,3.683,.646]);mouth.rotation.x=.035;
+ const mouth=mount('Head',[0,3.623,.646]);mouth.rotation.x=.035;
  rayFX(mouth,'mega',.092,3.45,[0xffac14,0xfffc59,0xff7959,0xffe0cb,0xe7faff,0x55daff,0x1996ff]);
  const flame=glow(mouth,0xff9921,.75);flame.position.z=.105;
  const port=mount('Spine',[0,2.39,.44]);rayFX(port,'plasma',.128,3.15,[0xffffad,0xffba2f,0xff5e1d,0xff391c]);
@@ -144,9 +144,9 @@ function buildEffects(){
  const belly=new T.PointLight(0xff6611,0,1.5);port.add(belly);belly.position.z=.25;
  fx.push(p=>{bulb.intensity=3*p.charge;belly.intensity=3*p.heat;flame.material.opacity=p.charge;burst.material.opacity=p.heat});
  axes.forEach((side,i)=>{
-  const s=i?-1:1,eye=mount('Head',[s*.119,4.05,.475]);eye.rotation.x=.065;
+  const s=i?-1:1,eye=mount('Head',[s*.119,4.016,.448]);eye.rotation.x=.065;
   rayFX(eye,'laser',.023,3.7,[0xff5a15,0xffb000,0xffde00]);
-  const lens=glow(eye,0xff5900,.26);
+  const lens=glow(eye,0xff930d,.186);
   const wire=mount('Elbow.'+side,[s*1.022,2.152,.235]);wire.rotation.x=.86;
   const cable=shaft(wire,.013,.013,2.9,paints[3].clone());cable.material.vertexColors=false;
   const hook=new T.Group();wire.add(hook);
@@ -157,7 +157,7 @@ function buildEffects(){
   const zap=glow(hook,0x67cfff,.55);
   const jets=[mount('Spine',[s*.453,2.5,-.472]),mount('Hip.'+side,[s*.52,1.36,-.454])].map(g=>glow(g,0x61cdff,.6));
   fx.push((p,t,k)=>{
-   lens.material.opacity=.58*k*lights.eyes+p.laser;
+   lens.material.opacity=.29*k*lights.eyes+p.laser;
    wire.visible=p.anchor>.003;cable.scale.z=p.anchor;hook.position.z=2.9*p.anchor;zap.material.opacity=p.shock*(.7+.3*Math.cos(t*51));
    for(let j of jets)j.material.opacity=(p.flight*.95+Number(lights.jets)*k)*.76
   })
@@ -166,7 +166,7 @@ function buildEffects(){
 function illuminate(t){
  const p=current,k=lights.power*.01*(lights.pulse?.66+.34*Math.sin(t*.003):1);
  const eye=Math.max(lights.eyes*k,p.laser);
- paints[6].emissive.setRGB(1.8*eye,.083*eye,.002);paints[7].emissive.setRGB(3*eye,1.04*eye,.02*eye);
+ paints[6].emissive.setRGB(.49*eye+1.85*p.laser,.145*eye+.84*p.laser,.003*eye);
  const fins=Math.max(lights.back*k,p.charge*(.73+.27*Math.sin(p.phase*28)));
  paints[8].emissive.setRGB(.32*fins,1.42*fins,2.3*fins);
  const core=Math.max(lights.reactor*k,p.heat);
