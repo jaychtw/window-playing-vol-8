@@ -1,0 +1,3 @@
+*.blend[0-9]*
+poses.json
+.DS_Store
